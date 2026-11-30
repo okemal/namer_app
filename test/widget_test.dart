@@ -52,16 +52,46 @@ void main() {
 
     expect(find.byIcon(Icons.favorite_border), findsOneWidget);
 
+    final likeButton = find.widgetWithText(ElevatedButton, 'Like');
+
     await tester.tap(find.text('Like'));
     await tester.pump();
 
     expect(appState.favorites, contains(appState.current));
-    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    expect(
+      find.descendant(of: likeButton, matching: find.byIcon(Icons.favorite)),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Like'));
     await tester.pump();
 
     expect(appState.favorites, isNot(contains(appState.current)));
-    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(
+      find.descendant(
+        of: likeButton,
+        matching: find.byIcon(Icons.favorite_border),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('navigation rail switches between Home and Favorites', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.byType(GeneratorPage), findsOneWidget);
+
+    await tester.tap(find.text('Favorites'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Placeholder), findsOneWidget);
+    expect(find.byType(GeneratorPage), findsNothing);
+
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(GeneratorPage), findsOneWidget);
   });
 }
