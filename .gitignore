@@ -1,0 +1,57 @@
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+doc/api/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# --- FVM (commit .fvmrc, ignore the SDK symlink directory) ---
+.fvm/
+
+# --- OpenCode ---
+.opencode
+opencode.jsonc
+AGENTS.md
+.agents
+
+# --- Environment & Mobile Signing Secrets ---
+.env
+.env.*
+!.env.example
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# --- Platform Build Artifacts ---
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+macos/Pods/
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
+
+# --- OS & Editor Noise ---
+.DS_Store
+*~
+*.swp
+
+# --- Optional: Generated Code (uncomment if CI runs build_runner on every build) ---
+# *.g.dart
+# *.freezed.dart
