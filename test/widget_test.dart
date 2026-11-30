@@ -38,4 +38,30 @@ void main() {
 
     expect(find.text('alphabeta'), findsOneWidget);
   });
+
+  testWidgets('Like button toggles the current word pair', (
+    WidgetTester tester,
+  ) async {
+    final appState = MyAppState();
+    await tester.pumpWidget(
+      ChangeNotifierProvider<MyAppState>.value(
+        value: appState,
+        child: const MaterialApp(home: MyHomePage()),
+      ),
+    );
+
+    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+
+    await tester.tap(find.text('Like'));
+    await tester.pump();
+
+    expect(appState.favorites, contains(appState.current));
+    expect(find.byIcon(Icons.favorite), findsOneWidget);
+
+    await tester.tap(find.text('Like'));
+    await tester.pump();
+
+    expect(appState.favorites, isNot(contains(appState.current)));
+    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+  });
 }
