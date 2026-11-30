@@ -17,9 +17,10 @@ void main() {
   testWidgets('shows a random word pair', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text('A random AWESOME idea:'), findsOneWidget);
-
     final appState = tester.element(find.byType(MyHomePage)).read<MyAppState>();
+    final bigCard = tester.widget<BigCard>(find.byType(BigCard));
+
+    expect(bigCard.pair, appState.current);
     expect(find.text(appState.current.asLowerCase), findsOneWidget);
   });
 
