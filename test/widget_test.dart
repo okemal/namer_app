@@ -86,12 +86,33 @@ void main() {
     await tester.tap(find.text('Favorites'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(Placeholder), findsOneWidget);
+    expect(find.byType(FavoritesPage), findsOneWidget);
+    expect(find.text('No favorites yet.'), findsOneWidget);
     expect(find.byType(GeneratorPage), findsNothing);
 
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
 
     expect(find.byType(GeneratorPage), findsOneWidget);
+  });
+
+  testWidgets('favorites page lists liked word pairs', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    final appState = tester.element(find.byType(MyHomePage)).read<MyAppState>();
+
+    await tester.tap(find.text('Like'));
+    await tester.pump();
+
+    await tester.tap(find.text('Favorites'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('You have 1 favorites:'), findsOneWidget);
+    expect(
+      find.widgetWithText(ListTile, appState.current.asLowerCase),
+      findsOneWidget,
+    );
   });
 }
