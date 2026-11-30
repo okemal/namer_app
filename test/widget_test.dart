@@ -1,15 +1,40 @@
+import 'package:english_words/english_words.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:namer_app/main.dart';
+
+class _FakeAppState extends MyAppState {
+  @override
+  void getNext() {
+    current = WordPair('alpha', 'beta');
+    notifyListeners();
+  }
+}
 
 void main() {
   testWidgets('shows a random word pair', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text('A random idea:'), findsOneWidget);
+    expect(find.text('A random AWESOME idea:'), findsOneWidget);
 
     final appState = tester.element(find.byType(MyHomePage)).read<MyAppState>();
     expect(find.text(appState.current.asLowerCase), findsOneWidget);
+  });
+
+  testWidgets('Next button updates the word pair', (WidgetTester tester) async {
+    final appState = _FakeAppState();
+    await tester.pumpWidget(
+      ChangeNotifierProvider<MyAppState>.value(
+        value: appState,
+        child: const MaterialApp(home: MyHomePage()),
+      ),
+    );
+
+    await tester.tap(find.text('Next'));
+    await tester.pump();
+
+    expect(find.text('alphabeta'), findsOneWidget);
   });
 }
